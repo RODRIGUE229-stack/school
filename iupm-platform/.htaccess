@@ -1,0 +1,30 @@
+# .htaccess pour Apache
+
+# Enable mod_rewrite
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    
+    # Redirection des fichiers et dossiers existants
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Redirection vers index.html
+    RewriteRule ^index\.html$ - [L]
+    RewriteRule ^$ index.html [L]
+</IfModule>
+
+# Sécurité
+<FilesMatch "\.(php|phps)$">
+    # Apache 2.4+: allow access to PHP files (adjust if you want to restrict)
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Allow from all
+    </IfModule>
+</FilesMatch>
+
+# Réduction des erreurs 404
+ErrorDocument 404 /index.html

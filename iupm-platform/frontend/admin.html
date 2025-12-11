@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEST_ROD - Dashboard Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">📚 GEST_ROD</a>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <span id="admin-username" style="font-weight: 600; color: #667eea;"></span>
+                <button id="btn-logout" class="btn-logout">Déconnexion</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- LOGIN FORM (shown if not logged in) -->
+    <div id="login-section" class="login-container" style="display: none;">
+        <div class="login-box">
+            <h1>🔒 Connexion Admin</h1>
+            <div id="login-alerts"></div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Nom d'utilisateur</label>
+                    <input type="text" id="login-username" required placeholder="Entrez votre nom d'utilisateur">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe</label>
+                    <input type="password" id="login-password" required placeholder="Entrez votre mot de passe">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD (shown if logged in) -->
+    <div id="admin-section" style="display: none;">
+        <main class="container">
+            <!-- STATISTICS -->
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 2rem;">
+                <div class="stat-box">
+                    <div class="stat-number" id="stat-epreuves">0</div>
+                    <div class="stat-label">Épreuves</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="stat-number" id="stat-vues">0</div>
+                    <div class="stat-label">Vues totales</div>
+                </div>
+                <div class="stat-box" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="stat-number" id="stat-telecharges">0</div>
+                    <div class="stat-label">Téléchargements</div>
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="content">
+                <div class="tabs" style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 2px solid #ecf0f1; padding-bottom: 1rem;">
+                    <button class="tab-btn active" data-tab="ajouter" style="background: #667eea; color: white; padding: 0.5rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;">➕ Ajouter une épreuve</button>
+                    <button class="tab-btn" data-tab="liste" style="background: #ecf0f1; color: #333; padding: 0.5rem 1.5rem; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;">📋 Liste des épreuves</button>
+                </div>
+
+                <!-- ALERTS -->
+                <div id="admin-alerts"></div>
+
+                <!-- TAB 1: AJOUTER ÉPREUVE -->
+                <div id="tab-ajouter" class="tab-content">
+                    <h2>Ajouter une nouvelle épreuve</h2>
+                    <form id="add-epreuve-form" style="margin-top: 1.5rem;">
+                        <div class="grid-2">
+                            <div>
+                                <div class="form-group">
+                                    <label for="add-licence">Licence *</label>
+                                    <select id="add-licence" required>
+                                        <option value="">Sélectionner une licence</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="add-filiere">Filière *</label>
+                                    <select id="add-filiere" required>
+                                        <option value="">Sélectionner une filière</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="add-matiere">Matière *</label>
+                                    <select id="add-matiere" required>
+                                        <option value="">Sélectionner une matière</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="form-group">
+                                    <label for="add-type">Type d'épreuve *</label>
+                                    <select id="add-type" required>
+                                        <option value="">Sélectionner un type</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="add-semestre">Semestre *</label>
+                                    <select id="add-semestre" required>
+                                        <option value="">Sélectionner un semestre</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="add-annee">Année *</label>
+                                    <select id="add-annee" required>
+                                        <option value="">Sélectionner une année</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="add-titre">Titre de l'épreuve *</label>
+                            <input type="text" id="add-titre" required placeholder="Ex: Examen Final - Algorithmique">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="add-fichier">Fichier *</label>
+                            <input type="file" id="add-fichier" required accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar,.txt">
+                            <small style="color: #999; display: block; margin-top: 0.5rem;">Formats autorisés: PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, ZIP, RAR, TXT (Max 50MB)</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">💾 Ajouter l'épreuve</button>
+                    </form>
+                </div>
+
+                <!-- TAB 2: LISTE ÉPREUVES -->
+                <div id="tab-liste" class="tab-content" style="display: none;">
+                    <h2>Liste des épreuves</h2>
+                    
+                    <div class="search-bar" style="margin: 1.5rem 0;">
+                        <select id="list-filter-licence" style="flex: 1;">
+                            <option value="">🎓 Toutes les licences</option>
+                        </select>
+                        <select id="list-filter-annee" style="flex: 1;">
+                            <option value="">📅 Toutes les années</option>
+                        </select>
+                        <input type="text" id="list-search" placeholder="🔍 Chercher..." style="flex: 1;">
+                    </div>
+
+                    <div id="epreuves-list-container" style="overflow-x: auto;">
+                        <div class="loading-container">
+                            <div class="loading"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- CONFIRM DELETE MODAL -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Confirmer la suppression</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <p>Êtes-vous sûr de vouloir supprimer cette épreuve ? Cette action est irréversible.</p>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary" id="cancel-delete">Annuler</button>
+                <button type="button" class="btn btn-danger" id="confirm-delete">Supprimer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Initialiser le dashboard admin
+        document.addEventListener('DOMContentLoaded', function() {
+            AdminInterface.init();
+        });
+    </script>
+</body>
+</html>

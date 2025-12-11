@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEST_ROD - Consulter les Épreuves</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">📚 GEST_ROD</a>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="admin.html">Espace Admin</a>
+                <a href="#aide">Aide</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <div class="content">
+            <h1>📖 Base d'Épreuves - GEST_ROD</h1>
+            <p style="color: #666; margin-bottom: 2rem;">
+                Parcourez et téléchargez toutes les épreuves disponibles pour votre cursus universitaire.
+            </p>
+
+            <!-- ALERTS -->
+            <div id="alerts-container"></div>
+
+            <!-- SEARCH & FILTERS -->
+            <div class="search-bar">
+                <select id="filter-licence" placeholder="Licence">
+                    <option value="">🎓 Toutes les licences</option>
+                </select>
+                <select id="filter-filiere" placeholder="Filière">
+                    <option value="">📌 Toutes les filières</option>
+                </select>
+                <select id="filter-matiere" placeholder="Matière">
+                    <option value="">📝 Toutes les matières</option>
+                </select>
+                <select id="filter-semestre" placeholder="Semestre">
+                    <option value="">⏱️ Tous les semestres</option>
+                </select>
+                <select id="filter-annee" placeholder="Année">
+                    <option value="">📅 Toutes les années</option>
+                </select>
+                <input type="text" id="search-input" placeholder="🔍 Rechercher une épreuve...">
+            </div>
+
+            <!-- EPREUVES LIST -->
+            <div id="epreuves-container" class="grid">
+                <div class="loading-container">
+                    <div class="loading"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer style="background: white; padding: 2rem; text-align: center; margin-top: 3rem; border-top: 1px solid #eee;">
+        <p>&copy; 2025 GEST_ROD. Tous droits réservés.</p>
+        <p style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">Plateforme de gestion des épreuves universitaires</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Initialiser la page étudiants
+        document.addEventListener('DOMContentLoaded', function() {
+            StudentInterface.init();
+        });
+    </script>
+</body>
+</html>
